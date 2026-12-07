@@ -2,7 +2,8 @@
 
 import * as React from 'react'
 import { toast } from 'sonner'
-import { Plus, Pencil, PartyPopper, Sparkles, ClipboardList } from 'lucide-react'
+import { Plus, Pencil, PartyPopper, Sparkles, ClipboardList, CreditCard, ChevronRight } from 'lucide-react'
+import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { PageHeader } from '@/features/shared/components/page-header'
@@ -181,6 +182,12 @@ export function DashboardView() {
         )}
       </section>
 
+      <section className="credits-month-summary" aria-label="Créditos del mes">
+        <span className="credit-icon" aria-hidden="true"><CreditCard /></span>
+        <div className="min-w-0 flex-1"><h2>Créditos del mes</h2><p>La integración de cuotas está pendiente de configurar.</p></div>
+        <Link href="/creditos" className="credits-summary-link"><ChevronRight className="size-4" /> Ver créditos</Link>
+      </section>
+
       <SalaryDialog
         className="dashboard-home-dialog"
         open={salaryOpen}
@@ -201,6 +208,7 @@ export function DashboardView() {
         open={formOpen}
         onOpenChange={setFormOpen}
         mode={editing ? 'edit' : 'create'}
+        initialMonth={activeMonth}
         initialValue={
           editing
             ? {

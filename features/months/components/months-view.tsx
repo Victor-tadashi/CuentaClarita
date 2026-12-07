@@ -325,6 +325,7 @@ export function MonthsView() {
         onOpenChange={setDebtOpen}
         initialValue={editingDebt ? { name: editingDebt.name, amount: editingDebt.amount, dueDate: editingDebt.dueDate, notes: editingDebt.notes } : null}
         mode={editingDebt ? 'edit' : 'create'}
+        initialMonth={selectedMonth}
         onSubmit={(input) => {
           if (!selectedMonth) return
           if (editingDebt) void updateDebt(editingDebt.id, input)
