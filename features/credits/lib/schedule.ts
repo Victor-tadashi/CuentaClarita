@@ -1,7 +1,7 @@
 import type { Month } from '@/features/months/types'
 
 export const MIN_INSTALLMENTS = 2
-export const MAX_INSTALLMENTS = 48
+export const MAX_INSTALLMENTS = 36
 
 export interface SchedulePeriod {
   number: number
