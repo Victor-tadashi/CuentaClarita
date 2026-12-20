@@ -2736,9 +2736,10 @@
   .credit-filters { width: max-content; }
 }
 @media (max-width: 420px) {
-  .credits-stat { min-height: 7rem; gap: 0.5rem; padding: 0.75rem; }
+  .credits-stat { flex-direction: column; min-height: 7rem; align-items: flex-start; justify-content: center; gap: 0.6rem; padding: 0.75rem; }
+  .credits-stat > div { width: 100%; }
   .credits-stat-icon { width: 2rem; height: 2rem; }
-  .credits-stat p, .credits-stat small { font-size: 0.7rem; }
+  .credits-stat p, .credits-stat small { font-size: 0.75rem; }
   .credit-month-status { padding: 0.3rem 0.4rem; font-size: 0.7rem; }
 }
 
@@ -2862,6 +2863,17 @@
   white-space: nowrap;
 }
 .credit-panel-subtitle { margin-top: 0.2rem; color: var(--muted-foreground); font-size: 0.8rem; }
+@media (max-width: 480px) {
+  .credit-panel { padding: 1rem; }
+  .credit-panel-header { gap: 0.6rem; }
+  .credit-panel-icon { width: 2.5rem; height: 2.5rem; }
+  .credit-panel-title {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
 .credit-status {
   flex: none;
   border-radius: 999px;
