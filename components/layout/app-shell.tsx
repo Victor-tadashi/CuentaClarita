@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
-import { LayoutDashboard, CalendarDays, History, LogOut, UserCircle, TrendingUp } from 'lucide-react'
+import { LayoutDashboard, CalendarDays, CreditCard, History, LogOut, UserCircle, TrendingUp } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useAuth } from '@/features/auth/auth-provider'
 
@@ -12,6 +12,7 @@ const BRAND_LOGO_SOURCE = '/brand/cuenta-clarita.png'
 const NAV_ITEMS = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/meses', label: 'Administrar Meses', icon: CalendarDays },
+  { href: '/creditos', label: 'Créditos', icon: CreditCard },
   { href: '/historial', label: 'Historial', icon: History },
 ] as const
 
@@ -139,14 +140,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Navegación inferior — móvil */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-border bg-background/90 backdrop-blur-md md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-background/90 backdrop-blur-md md:hidden">
         {NAV_ITEMS.map((item) => {
           const active = isActive(pathname, item.href)
           return (
             <Link
               key={item.href}
               href={item.href}
-              aria-current={isDashboard && active ? 'page' : undefined}
+              aria-current={active ? 'page' : undefined}
               className={cn(
                 'flex flex-col items-center gap-1 py-2.5 text-[0.7rem] font-medium transition-colors',
                 active ? 'text-primary' : 'text-muted-foreground',

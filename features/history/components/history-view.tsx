@@ -14,7 +14,7 @@ import { Badge } from '@/components/ui/badge'
 import { PageHeader } from '@/features/shared/components/page-header'
 import { EmptyState } from '@/features/shared/components/empty-state'
 import { Amount } from '@/features/shared/components/amount'
-import { useFinance, type MonthSummary } from '@/features/store/finance-provider'
+import { getCalendarMonthStatus, useFinance, type MonthSummary } from '@/features/store/finance-provider'
 import { monthLabel, monthName } from '@/features/shared/lib/format'
 import { MonthDetailDialog } from '@/features/history/components/month-detail-dialog'
 import type { Month } from '@/features/months/types'
@@ -115,12 +115,17 @@ function HistoryMetric({
 function HistoryMonthRow({
   month,
   summary,
+  isActive,
   onOpen,
 }: {
   month: Month
   summary: MonthSummary
+  isActive: boolean
   onOpen: () => void
 }) {
+  const calendarStatus = getCalendarMonthStatus(month)
+  const status = isActive ? 'active' : calendarStatus
+  const statusLabel = isActive ? 'Activo' : calendarStatus === 'future' ? 'Próximo' : 'Finalizado'
   return (
     <li className="min-w-0">
       <button
@@ -129,7 +134,7 @@ function HistoryMonthRow({
         aria-haspopup="dialog"
         className={cn(
           'dashboard-history-row history-row-button',
-          month.status === 'active' && 'history-row-button-active',
+          isActive && 'history-row-button-active',
         )}
       >
         <div className="history-row-month">
@@ -143,10 +148,10 @@ function HistoryMonthRow({
           <Badge
             variant="secondary"
             className="history-status-badge"
-            data-status={month.status}
+            data-status={status}
           >
             <span className="history-status-dot" aria-hidden="true" />
-            {month.status === 'active' ? 'Activo' : 'Finalizado'}
+            {statusLabel}
           </Badge>
         </div>
 
@@ -189,6 +194,7 @@ export function HistoryView() {
     loadingMessage,
     retryLoad,
     sortedMonths,
+    activeMonth,
     getMonthSummary,
   } = useFinance()
   const [selected, setSelected] = React.useState<Month | null>(null)
@@ -284,6 +290,7 @@ export function HistoryView() {
                         key={month.id}
                         month={month}
                         summary={summariesByMonth.get(month.id)!}
+                        isActive={activeMonth?.id === month.id}
                         onOpen={() => setSelected(month)}
                       />
                     ))}

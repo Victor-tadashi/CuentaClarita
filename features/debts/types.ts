@@ -6,6 +6,8 @@ export interface Debt {
   /** Fecha de vencimiento en formato ISO (YYYY-MM-DD). Opcional. */
   dueDate: string | null
   notes: string | null
+  /** Cuota de crédito que representa esta deuda. `null` para deudas normales. */
+  installmentId: string | null
   createdAt: string
   updatedAt: string
 }

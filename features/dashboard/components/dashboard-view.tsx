@@ -16,6 +16,7 @@ import { SalaryDialog } from '@/features/months/components/salary-dialog'
 import { SummaryCards } from '@/features/dashboard/components/summary-cards'
 import { DebtList } from '@/features/debts/components/debt-list'
 import { DebtFormDialog } from '@/features/debts/components/debt-form-dialog'
+import { CreditsMonthSummary } from '@/features/credits/components/credits-month-summary'
 import type { Debt, DebtInput } from '@/features/debts/types'
 
 export function DashboardView() {
@@ -32,6 +33,7 @@ export function DashboardView() {
     addDebt,
     updateDebt,
     deleteDebt,
+    createCredit,
     syncError,
     retrySync,
   } = useFinance()
@@ -181,6 +183,8 @@ export function DashboardView() {
         )}
       </section>
 
+      <CreditsMonthSummary monthId={activeMonth.id} />
+
       <SalaryDialog
         className="dashboard-home-dialog"
         open={salaryOpen}
@@ -201,6 +205,7 @@ export function DashboardView() {
         open={formOpen}
         onOpenChange={setFormOpen}
         mode={editing ? 'edit' : 'create'}
+        initialMonth={activeMonth}
         initialValue={
           editing
             ? {
@@ -212,6 +217,10 @@ export function DashboardView() {
             : null
         }
         onSubmit={handleSubmit}
+        onSubmitCredit={async (input, options) => {
+          await createCredit(input, options)
+          toast.success('Crédito guardado.')
+        }}
       />
 
       <ConfirmDialog

@@ -1,5 +1,6 @@
 import type { Month } from '@/features/months/types'
 import type { Debt } from '@/features/debts/types'
+import type { Credit, CreditInstallment } from '@/features/credits/types'
 import { localStorageAdapter } from '@/features/shared/services/storage'
 import type { KeyValueStorage } from '@/features/shared/services/storage'
 
@@ -7,9 +8,11 @@ import type { KeyValueStorage } from '@/features/shared/services/storage'
 export interface FinanceData {
   months: Month[]
   debts: Debt[]
+  credits: Credit[]
+  creditInstallments: CreditInstallment[]
 }
 
-export const EMPTY_DATA: FinanceData = { months: [], debts: [] }
+export const EMPTY_DATA: FinanceData = { months: [], debts: [], credits: [], creditInstallments: [] }
 
 const STORAGE_KEY = 'finmes:data:v1'
 
@@ -34,6 +37,8 @@ export function createLocalFinanceRepository(
       return {
         months: Array.isArray(data.months) ? data.months : [],
         debts: Array.isArray(data.debts) ? data.debts : [],
+        credits: Array.isArray(data.credits) ? data.credits : [],
+        creditInstallments: Array.isArray(data.creditInstallments) ? data.creditInstallments : [],
       }
     },
     save(data) {
