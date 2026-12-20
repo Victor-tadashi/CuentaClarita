@@ -583,7 +583,14 @@ export function FinanceProvider({
     }
 
     const updateSalary = async (monthId: string, salary: number) => {
-      const nextData = { ...data, months: data.months.map((m) => m.id === monthId ? { ...m, salary, updatedAt: now() } : m) }
+      const nextData = {
+        ...data,
+        months: data.months.map((m) =>
+          m.id === monthId
+            ? { ...m, salary, salaryConfigured: salary > 0 ? true : m.salaryConfigured, updatedAt: now() }
+            : m,
+        ),
+      }
       await commitData(nextData)
     }
 
@@ -596,7 +603,14 @@ export function FinanceProvider({
         throw error
       }
       retrySyncAction.current = null
-      setData({ ...data, months: data.months.filter((m) => m.id !== monthId), debts: data.debts.filter((d) => d.monthId !== monthId) })
+      const nextData: FinanceData = {
+        ...data,
+        months: data.months.filter((m) => m.id !== monthId),
+        debts: data.debts.filter((d) => d.monthId !== monthId),
+      }
+      dataRef.current = nextData
+      lastSyncedData.current = nextData
+      setData(nextData)
       setSyncError(null)
     }
 

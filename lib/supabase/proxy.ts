@@ -16,7 +16,7 @@ export async function updateSession(request: NextRequest) {
     }
   }
   const pathname = request.nextUrl.pathname
-  const protectedRoute = pathname === '/' || pathname.startsWith('/meses') || pathname.startsWith('/historial')
+  const protectedRoute = pathname === '/' || pathname.startsWith('/meses') || pathname.startsWith('/creditos') || pathname.startsWith('/historial')
 
   if (protectedRoute && !user) {
     const loginUrl = request.nextUrl.clone()
