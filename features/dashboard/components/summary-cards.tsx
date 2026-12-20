@@ -41,7 +41,7 @@ export function SummaryCards({ summary }: { summary: MonthSummary }) {
     <section className="dashboard-home-summary-grid" aria-label="Resumen financiero">
       <StatCard
         label="Sueldo"
-        description="Ingreso mensual"
+        description={summary.salaryConfigured ? 'Ingreso mensual' : 'Sueldo pendiente de configurar'}
         value={summary.salary}
         icon={Wallet}
       />

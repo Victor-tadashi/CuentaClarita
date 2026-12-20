@@ -1,9 +1,11 @@
 'use client'
 
-import { Pencil, Trash2, CalendarClock, Receipt } from 'lucide-react'
+import Link from 'next/link'
+import { CalendarClock, ChevronRight, CreditCard, Pencil, Receipt, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Amount } from '@/features/shared/components/amount'
 import { formatDueDate } from '@/features/shared/lib/format'
+import { useFinance } from '@/features/store/finance-provider'
 import { cn } from '@/lib/utils'
 import type { Debt } from '@/features/debts/types'
 
@@ -21,6 +23,7 @@ export function DebtList({
   onDelete?: (debt: Debt) => void
 }) {
   const dashboardAppearance = appearance === 'dashboard'
+  const { getInstallment, getCredit } = useFinance()
 
   return (
     <ul
@@ -33,6 +36,10 @@ export function DebtList({
     >
       {debts.map((debt, index) => {
         const due = formatDueDate(debt.dueDate)
+        const installment = debt.installmentId ? getInstallment(debt.installmentId) : undefined
+        const credit = installment ? getCredit(installment.creditId) : undefined
+        const isInstallment = Boolean(installment)
+        const displayName = installment && credit ? credit.name : debt.name
         return (
           <li
             key={debt.id}
@@ -46,10 +53,10 @@ export function DebtList({
             {dashboardAppearance ? (
               <span
                 className="dashboard-home-debt-icon"
-                data-tone={index % 4}
+                data-tone={isInstallment ? 'credit' : index % 4}
                 aria-hidden="true"
               >
-                <Receipt className="size-5" />
+                {isInstallment ? <CreditCard className="size-5" /> : <Receipt className="size-5" />}
               </span>
             ) : null}
             <div
@@ -58,24 +65,33 @@ export function DebtList({
                 dashboardAppearance && 'dashboard-home-debt-main',
               )}
             >
-              <p className="truncate text-sm font-medium">{debt.name}</p>
+              <p className="truncate text-sm font-medium">{displayName}</p>
               <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
-                {due ? (
+                {installment ? (
                   <span className="inline-flex items-center gap-1">
-                    <CalendarClock className="size-3" />
-                    Vence {due}
+                    <CreditCard className="size-3" aria-hidden="true" />
+                    Cuota {installment.number}/{credit?.installmentCount ?? installment.number} · Crédito
                   </span>
-                ) : null}
-                {debt.notes ? (
-                  <span
-                    className={cn(
-                      'truncate',
-                      dashboardAppearance && 'dashboard-home-debt-note',
-                    )}
-                  >
-                    {debt.notes}
-                  </span>
-                ) : null}
+                ) : (
+                  <>
+                    {due ? (
+                      <span className="inline-flex items-center gap-1">
+                        <CalendarClock className="size-3" />
+                        Vence {due}
+                      </span>
+                    ) : null}
+                    {debt.notes ? (
+                      <span
+                        className={cn(
+                          'truncate',
+                          dashboardAppearance && 'dashboard-home-debt-note',
+                        )}
+                      >
+                        {debt.notes}
+                      </span>
+                    ) : null}
+                  </>
+                )}
               </div>
             </div>
 
@@ -87,7 +103,27 @@ export function DebtList({
               )}
             />
 
-            {editable ? (
+            {installment ? (
+              <div
+                className={cn(
+                  'debt-installment-end',
+                  dashboardAppearance && 'dashboard-home-debt-actions debt-installment-end-dashboard',
+                )}
+              >
+                <span className="credit-installment-status" data-status={installment.status}>
+                  {installment.status === 'paid' ? 'Pagada' : 'Pendiente'}
+                </span>
+                {dashboardAppearance ? (
+                  <Link
+                    href="/creditos"
+                    className="dashboard-home-debt-chevron"
+                    aria-label={`Ver el crédito de ${displayName}`}
+                  >
+                    <ChevronRight className="size-4" aria-hidden="true" />
+                  </Link>
+                ) : null}
+              </div>
+            ) : editable ? (
               <div
                 className={cn(
                   'flex items-center gap-0.5',

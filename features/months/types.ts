@@ -15,6 +15,8 @@ export interface Month {
   year: number
   salary: number
   status: MonthStatus
+  /** `false` en meses creados automáticamente por un crédito sin sueldo definido. */
+  salaryConfigured?: boolean
   createdAt: string
   updatedAt: string
 }

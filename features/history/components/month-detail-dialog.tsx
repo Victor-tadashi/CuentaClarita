@@ -25,7 +25,7 @@ export function MonthDetailDialog({
   const debts = month ? getMonthDebts(month.id) : []
   const summary = month
     ? getMonthSummary(month.id)
-    : { salary: 0, totalDebts: 0, available: 0, debtCount: 0 }
+    : { salary: 0, totalDebts: 0, available: 0, debtCount: 0, salaryConfigured: true }
 
   return (
     <Dialog open={month !== null} onOpenChange={onOpenChange}>

@@ -51,6 +51,7 @@ export function MonthsView() {
     updateDebt,
     deleteDebt,
     updateSalary,
+    createCredit,
     syncError,
     retrySync,
   } = useFinance()
@@ -326,10 +327,19 @@ export function MonthsView() {
         initialValue={editingDebt ? { name: editingDebt.name, amount: editingDebt.amount, dueDate: editingDebt.dueDate, notes: editingDebt.notes } : null}
         mode={editingDebt ? 'edit' : 'create'}
         initialMonth={selectedMonth}
-        onSubmit={(input) => {
+        onSubmit={async (input) => {
           if (!selectedMonth) return
-          if (editingDebt) void updateDebt(editingDebt.id, input)
-          else void addDebt(selectedMonth.id, input)
+          if (editingDebt) {
+            await updateDebt(editingDebt.id, input)
+            toast.success('Deuda actualizada.')
+          } else {
+            await addDebt(selectedMonth.id, input)
+            toast.success('Deuda agregada.')
+          }
+        }}
+        onSubmitCredit={async (input, options) => {
+          await createCredit(input, options)
+          toast.success('Crédito guardado.')
         }}
       />
 

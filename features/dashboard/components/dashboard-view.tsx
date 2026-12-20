@@ -2,8 +2,7 @@
 
 import * as React from 'react'
 import { toast } from 'sonner'
-import { Plus, Pencil, PartyPopper, Sparkles, ClipboardList, CreditCard, ChevronRight } from 'lucide-react'
-import Link from 'next/link'
+import { Plus, Pencil, PartyPopper, Sparkles, ClipboardList } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { PageHeader } from '@/features/shared/components/page-header'
@@ -17,6 +16,7 @@ import { SalaryDialog } from '@/features/months/components/salary-dialog'
 import { SummaryCards } from '@/features/dashboard/components/summary-cards'
 import { DebtList } from '@/features/debts/components/debt-list'
 import { DebtFormDialog } from '@/features/debts/components/debt-form-dialog'
+import { CreditsMonthSummary } from '@/features/credits/components/credits-month-summary'
 import type { Debt, DebtInput } from '@/features/debts/types'
 
 export function DashboardView() {
@@ -33,6 +33,7 @@ export function DashboardView() {
     addDebt,
     updateDebt,
     deleteDebt,
+    createCredit,
     syncError,
     retrySync,
   } = useFinance()
@@ -182,11 +183,7 @@ export function DashboardView() {
         )}
       </section>
 
-      <section className="credits-month-summary" aria-label="Créditos del mes">
-        <span className="credit-icon" aria-hidden="true"><CreditCard /></span>
-        <div className="min-w-0 flex-1"><h2>Créditos del mes</h2><p>La integración de cuotas está pendiente de configurar.</p></div>
-        <Link href="/creditos" className="credits-summary-link"><ChevronRight className="size-4" /> Ver créditos</Link>
-      </section>
+      <CreditsMonthSummary monthId={activeMonth.id} />
 
       <SalaryDialog
         className="dashboard-home-dialog"
@@ -220,6 +217,10 @@ export function DashboardView() {
             : null
         }
         onSubmit={handleSubmit}
+        onSubmitCredit={async (input, options) => {
+          await createCredit(input, options)
+          toast.success('Crédito guardado.')
+        }}
       />
 
       <ConfirmDialog
