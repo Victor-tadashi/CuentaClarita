@@ -82,8 +82,13 @@ export default function LoginPage() {
         return
       }
       if (registering) {
-      setSuccess(result.message ?? 'Cuenta creada correctamente. Bienvenido a CuentaClarita.')
-        window.setTimeout(() => router.replace('/'), 1200)
+        setSuccess(result.message ?? 'Cuenta creada correctamente. Bienvenido a CuentaClarita.')
+        window.setTimeout(() => {
+          setRegistering(false)
+          setSuccess('')
+          setPassword('')
+          router.replace('/')
+        }, 1200)
       }
     } finally {
       setSubmitting(false)
@@ -171,7 +176,7 @@ export default function LoginPage() {
                 </div>
                 {error && <p className="login-message login-error" role="alert">{error}</p>}
                 {success && <p className="login-message login-success" role="status">{success}</p>}
-                <Button type="submit" size="lg" className="login-submit mt-2 h-14 w-full rounded-xl text-base font-semibold" disabled={submitting || Boolean(success)}>
+                <Button type="submit" size="lg" className="login-submit mt-2 h-14 w-full rounded-xl text-base font-semibold" disabled={submitting || (registering && Boolean(success))}>
                   <span>{submitting ? 'Procesando...' : registering ? 'Crear cuenta' : 'Entrar a mi dashboard'}</span>
                   {!submitting && <ArrowRight className="size-5" aria-hidden="true" />}
                 </Button>
@@ -179,7 +184,7 @@ export default function LoginPage() {
 
               <p className="login-signup mt-6 text-center text-sm text-muted-foreground">
                 {registering ? '¿Ya tienes una cuenta?' : '¿Todavía no tienes una cuenta?'}{' '}
-                <button type="button" className="font-medium text-primary hover:underline" onClick={() => { setRegistering((value) => !value); setError('') }}>
+                <button type="button" className="font-medium text-primary hover:underline" onClick={() => { setRegistering((value) => !value); setError(''); setSuccess('') }}>
                   {registering ? 'Inicia sesión' : 'Crear cuenta'}
                 </button>
               </p>
